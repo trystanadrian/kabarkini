@@ -1,0 +1,28 @@
+# render.yaml — Deploy ke Render.com
+services:
+  - type: web
+    name: kabarkini-backend
+    env: node
+    region: singapore      # Paling dekat dengan Indonesia
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: FETCH_INTERVAL_MINUTES
+        value: 15
+      - key: MAX_ARTICLES_PER_CATEGORY
+        value: 50
+      # Set ini di Render dashboard (jangan commit key asli ke git!)
+      - key: NEWSAPI_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+    disk:
+      name: kabarkini-data
+      mountPath: /app/data
+      sizeGB: 1
