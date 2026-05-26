@@ -22,7 +22,3 @@ services:
         sync: false
       - key: ALLOWED_ORIGINS
         sync: false
-    disk:
-      name: kabarkini-data
-      mountPath: /app/data
-      sizeGB: 1
